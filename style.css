@@ -1,0 +1,1571 @@
+/* =========================================
+   THE STORY OF HER
+   CINEMATIC WEBSITE
+   Design: Dark Chocolate & Champagne Gold
+========================================= */
+
+
+/* =========================================
+   01. GOOGLE VARIABLES
+========================================= */
+
+:root {
+    --espresso: #211710;
+    --dark-chocolate: #38271D;
+    --chocolate: #4B3527;
+    --mocha: #76543D;
+
+    --warm-beige: #D9C2A2;
+    --cream: #F1E5D3;
+    --champagne: #C9A875;
+    --gold: #B9945B;
+
+    --white: #FFFFFF;
+    --muted: #A99987;
+
+    --serif: 'Cormorant Garamond', serif;
+    --sans: 'DM Sans', sans-serif;
+
+    --transition: 0.5s ease;
+}
+
+
+/* =========================================
+   02. RESET & GLOBAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--espresso);
+    color: var(--cream);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--champagne);
+    outline-offset: 4px;
+}
+
+::selection {
+    background: var(--champagne);
+    color: var(--espresso);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   03. BACKGROUND EFFECTS
+========================================= */
+
+.background-effects {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(118, 84, 61, 0.17),
+            transparent 45%
+        ),
+        var(--espresso);
+}
+
+.film-grain {
+    position: absolute;
+    inset: -50%;
+    opacity: 0.09;
+    pointer-events: none;
+
+    background-image: url(
+        "data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E"
+    );
+
+    animation: grainMove 0.25s steps(2) infinite;
+}
+
+.ambient-light {
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    top: -250px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(
+        circle,
+        rgba(201, 168, 117, 0.10),
+        transparent 70%
+    );
+    filter: blur(50px);
+}
+
+
+/* =========================================
+   04. PAGE SYSTEM
+========================================= */
+
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    padding: 80px 7%;
+    opacity: 0;
+}
+
+.page.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    animation: pageEnter 0.8s ease forwards;
+}
+
+.story-page.active,
+.letter-page.active {
+    justify-content: flex-start;
+}
+
+
+/* =========================================
+   05. COMMON TYPOGRAPHY
+========================================= */
+
+.eyebrow {
+    color: var(--champagne);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    line-height: 1.8;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+}
+
+.italic-title {
+    font-style: italic;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+
+    min-width: 210px;
+    padding: 16px 24px;
+
+    background: var(--champagne);
+    color: var(--espresso);
+
+    border: 1px solid var(--champagne);
+    border-radius: 2px;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    transition: var(--transition);
+}
+
+.primary-button:hover {
+    background: transparent;
+    color: var(--champagne);
+    transform: translateY(-4px);
+}
+
+
+/* =========================================
+   06. SECRET GATE
+========================================= */
+
+.gate-content {
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+}
+
+.gate-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 60px;
+}
+
+.gate-decoration span {
+    width: 35px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.gate-decoration p {
+    color: var(--champagne);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.gate-subtitle {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.gate-title {
+    color: var(--cream);
+    font-size: clamp(65px, 10vw, 110px);
+    line-height: 0.78;
+    letter-spacing: -4px;
+}
+
+.gate-title span {
+    display: block;
+    color: var(--champagne);
+    font-style: italic;
+    font-weight: 400;
+    margin-top: 18px;
+}
+
+.gate-description {
+    margin-top: 35px;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 19px;
+    font-style: italic;
+}
+
+.gate-divider {
+    width: 50px;
+    height: 1px;
+    margin: 40px auto;
+    background: var(--gold);
+}
+
+#password-form {
+    max-width: 330px;
+    margin: auto;
+}
+
+#password-form label {
+    display: block;
+    color: var(--champagne);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.password-box {
+    display: flex;
+    border: 1px solid rgba(201, 168, 117, 0.5);
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.password-box input {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--cream);
+    letter-spacing: 6px;
+    text-align: center;
+}
+
+.password-box input::placeholder {
+    color: var(--muted);
+}
+
+.password-box button {
+    padding: 0 20px;
+    border: none;
+    background: var(--champagne);
+    color: var(--espresso);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.password-box button:hover {
+    background: var(--cream);
+}
+
+#password-message {
+    min-height: 20px;
+    margin-top: 12px;
+    color: #D9A39A;
+    font-size: 11px;
+}
+
+.gate-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 75px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   07. CINEMATIC OPENING
+========================================= */
+
+.opening-content {
+    width: 100%;
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+.opening-content .eyebrow {
+    margin-bottom: 30px;
+}
+
+.opening-year {
+    margin-bottom: 20px;
+}
+
+.year-number {
+    display: inline-block;
+    color: var(--champagne);
+    font-family: var(--serif);
+    font-size: clamp(75px, 13vw, 140px);
+    line-height: 1;
+    letter-spacing: 12px;
+    text-shadow: 0 0 35px rgba(201, 168, 117, 0.12);
+}
+
+.opening-title {
+    color: var(--cream);
+    font-size: clamp(45px, 7vw, 75px);
+    line-height: 0.95;
+}
+
+.opening-description {
+    max-width: 350px;
+    margin: 25px auto;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.opening-recipient {
+    margin: 35px 0;
+}
+
+.opening-recipient span {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.opening-recipient h3 {
+    color: var(--champagne);
+    font-size: 26px;
+    letter-spacing: 4px;
+}
+
+.opening-note {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* =========================================
+   08. CHAPTER MENU
+========================================= */
+
+.chapter-menu-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.chapter-menu-header {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.chapter-menu-header h2 {
+    color: var(--cream);
+    font-size: clamp(35px, 6vw, 65px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+}
+
+.chapter-menu-header .italic-title {
+    color: var(--champagne);
+    margin-top: 8px;
+}
+
+.chapter-menu-header > p:last-child {
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+.chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.chapter-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    min-height: 115px;
+    padding: 20px 25px;
+
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(201, 168, 117, 0.16);
+
+    color: var(--cream);
+    text-align: left;
+
+    transition: var(--transition);
+}
+
+.chapter-card:hover {
+    background: rgba(201, 168, 117, 0.08);
+    border-color: var(--champagne);
+    transform: translateY(-5px);
+}
+
+.chapter-card-number {
+    color: var(--champagne);
+    font-family: var(--serif);
+    font-size: 38px;
+}
+
+.chapter-card-info h3 {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+}
+
+.chapter-card-info p {
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 15px;
+    margin-top: 7px;
+}
+
+.chapter-arrow {
+    margin-left: auto;
+    color: var(--champagne);
+    font-size: 18px;
+    transition: transform var(--transition);
+}
+
+.chapter-card:hover .chapter-arrow {
+    transform: translate(4px, -4px);
+}
+
+.chapter-menu-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 35px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(201, 168, 117, 0.15);
+
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   09. FLOATING NAVIGATION
+========================================= */
+
+.floating-navigation {
+    position: fixed;
+    z-index: 100;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(500px, calc(100% - 30px));
+    height: 55px;
+
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 20px;
+
+    background: rgba(33, 23, 16, 0.88);
+    border: 1px solid rgba(201, 168, 117, 0.22);
+    backdrop-filter: blur(15px);
+}
+
+.floating-navigation.visible {
+    display: flex;
+    animation: navEnter 0.5s ease;
+}
+
+.floating-navigation button {
+    background: transparent;
+    border: none;
+    color: var(--champagne);
+}
+
+#nav-home {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+#nav-music {
+    font-size: 22px;
+}
+
+.nav-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.nav-current {
+    color: var(--champagne);
+}
+
+.nav-line {
+    width: 80px;
+    height: 1px;
+    background: rgba(201, 168, 117, 0.3);
+}
+
+#nav-progress-bar {
+    display: block;
+    width: 16.6%;
+    height: 100%;
+    background: var(--champagne);
+    transition: width 0.5s ease;
+}
+
+
+/* =========================================
+   10. STORY PAGE
+========================================= */
+
+.story-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 65px auto 20px;
+}
+
+.story-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.story-heading h2 {
+    color: var(--cream);
+    font-size: clamp(45px, 7vw, 78px);
+    line-height: 1;
+    margin-top: 15px;
+}
+
+.story-subtitle {
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 20px;
+    font-style: italic;
+    margin-top: 18px;
+}
+
+.chapter-introduction {
+    max-width: 600px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.large-quote {
+    color: var(--champagne);
+    font-family: var(--serif);
+    font-size: clamp(27px, 4vw, 40px);
+    line-height: 1.25;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.chapter-introduction > p:last-child {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+
+/* =========================================
+   11. CINEMATIC SLIDER
+========================================= */
+
+.cinematic-slider {
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.slider-track {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--dark-chocolate);
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide.active {
+    display: block;
+    animation: photoReveal 0.8s ease;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slide figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    padding: 35px 20px 20px;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.8)
+    );
+
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: 21px;
+    font-style: italic;
+}
+
+.slider-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(201, 168, 117, 0.25);
+}
+
+.slider-controls button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(201, 168, 117, 0.4);
+    background: transparent;
+    color: var(--champagne);
+    transition: var(--transition);
+}
+
+.slider-controls button:hover {
+    background: var(--champagne);
+    color: var(--espresso);
+}
+
+.slide-counter {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   12. PHOTO GALLERY
+========================================= */
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.photo-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--dark-chocolate);
+    cursor: pointer;
+}
+
+.photo-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+
+    filter: sepia(10%) brightness(0.88);
+
+    transition:
+        transform 0.8s ease,
+        filter 0.8s ease;
+}
+
+.photo-card:hover img {
+    transform: scale(1.06);
+    filter: sepia(0%) brightness(1);
+}
+
+.photo-card figcaption {
+    padding: 15px 5px;
+    color: var(--warm-beige);
+    font-family: var(--serif);
+    font-size: 17px;
+    font-style: italic;
+    text-align: center;
+}
+
+.chapter-closing {
+    color: var(--champagne);
+    font-family: var(--serif);
+    font-size: 23px;
+    font-style: italic;
+    text-align: center;
+    margin: 55px 0;
+}
+
+
+/* =========================================
+   13. CHAPTER BUTTONS
+========================================= */
+
+.chapter-navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 55px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(201, 168, 117, 0.2);
+}
+
+.back-to-menu,
+.next-chapter {
+    padding: 14px 20px;
+    border: 1px solid rgba(201, 168, 117, 0.4);
+    background: transparent;
+    color: var(--champagne);
+
+    font-size: 9px;
+    letter-spacing: 1.5px;
+
+    transition: var(--transition);
+}
+
+.next-chapter {
+    background: var(--champagne);
+    color: var(--espresso);
+}
+
+.back-to-menu:hover {
+    background: rgba(201, 168, 117, 0.1);
+}
+
+.next-chapter:hover {
+    background: var(--cream);
+    border-color: var(--cream);
+}
+
+
+/* =========================================
+   14. UNSENT LETTERS
+========================================= */
+
+.letter-container {
+    width: 100%;
+    max-width: 760px;
+    margin: 65px auto 20px;
+}
+
+.letter-opening {
+    max-width: 520px;
+    margin: 0 auto 45px;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.letter-opening p + p {
+    margin-top: 15px;
+}
+
+.letter-envelope {
+    padding: 18px;
+    background: #9B7956;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+}
+
+.letter-paper {
+    padding: clamp(25px, 6vw, 65px);
+    background: #E9D8BD;
+    color: #39291E;
+}
+
+.letter-date {
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(57, 41, 30, 0.2);
+
+    color: #806044;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.letter-body {
+    padding-top: 30px;
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.9;
+}
+
+.letter-body h3 {
+    margin-bottom: 20px;
+    font-size: 29px;
+}
+
+.letter-body p {
+    margin-bottom: 22px;
+    text-align: justify;
+}
+
+.letter-signature {
+    margin-top: 35px;
+    color: #76543D;
+    font-style: italic;
+}
+
+.letter-footer {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(57, 41, 30, 0.2);
+
+    color: #806044;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+
+/* =========================================
+   15. FINAL CHAPTER
+========================================= */
+
+.final-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 65px auto 20px;
+    text-align: center;
+}
+
+.final-title {
+    margin: 25px 0;
+    color: var(--cream);
+    font-size: clamp(65px, 11vw, 115px);
+    line-height: 0.8;
+    letter-spacing: -2px;
+}
+
+.final-introduction {
+    max-width: 380px;
+    margin: 30px auto 45px;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.final-mom-photo {
+    max-width: 470px;
+    margin: auto;
+}
+
+.final-mom-photo img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 7px solid rgba(201, 168, 117, 0.1);
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.35);
+}
+
+.final-mom-photo figcaption {
+    margin-top: 18px;
+    color: var(--champagne);
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+.final-message {
+    max-width: 520px;
+    margin: 55px auto;
+}
+
+.final-quote {
+    color: var(--champagne);
+    font-family: var(--serif);
+    font-size: 30px;
+    font-style: italic;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.final-message p:not(.final-quote) {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+.final-divider {
+    width: 65px;
+    height: 1px;
+    margin: 50px auto;
+    background: var(--gold);
+}
+
+.final-ending {
+    color: var(--champagne);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.final-small-text {
+    margin-top: 15px;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 17px;
+    font-style: italic;
+}
+
+.surprise-button {
+    margin-top: 55px;
+    padding: 17px 30px;
+    border: 1px solid var(--champagne);
+    background: transparent;
+    color: var(--champagne);
+    font-size: 10px;
+    letter-spacing: 3px;
+    transition: var(--transition);
+}
+
+.surprise-button:hover {
+    background: var(--champagne);
+    color: var(--espresso);
+    transform: translateY(-4px);
+}
+
+
+/* =========================================
+   16. SURPRISE ENDING
+========================================= */
+
+.surprise-container {
+    width: 100%;
+    max-width: 760px;
+    margin: 65px auto 20px;
+    text-align: center;
+}
+
+.surprise-heading {
+    margin: 25px 0;
+    color: var(--cream);
+    font-size: clamp(48px, 8vw, 85px);
+    line-height: 0.9;
+}
+
+.surprise-intro {
+    max-width: 420px;
+    margin: 25px auto 45px;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.daughter-photo {
+    max-width: 340px;
+    margin: auto;
+    padding: 9px;
+    background: rgba(201, 168, 117, 0.12);
+    border: 1px solid rgba(201, 168, 117, 0.3);
+}
+
+.daughter-photo img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.daughter-message {
+    max-width: 600px;
+    margin: 55px auto;
+    text-align: left;
+}
+
+.daughter-message h3 {
+    color: var(--champagne);
+    font-size: 29px;
+    margin-bottom: 25px;
+}
+
+.daughter-message p {
+    color: var(--warm-beige);
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+.daughter-message .daughter-final-words {
+    color: var(--champagne);
+    font-size: 25px;
+    font-style: italic;
+    margin-top: 35px;
+}
+
+.daughter-message .daughter-signature {
+    margin-top: 35px;
+    color: var(--champagne);
+    font-size: 25px;
+    font-style: italic;
+}
+
+.surprise-footer {
+    margin-top: 90px;
+    padding-top: 35px;
+    border-top: 1px solid rgba(201, 168, 117, 0.2);
+}
+
+.surprise-footer > span {
+    color: var(--champagne);
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.surprise-footer h2 {
+    margin: 20px 0 10px;
+    color: var(--cream);
+    font-size: 35px;
+    letter-spacing: 3px;
+}
+
+.surprise-footer p {
+    color: var(--muted);
+    font-family: var(--serif);
+    font-style: italic;
+}
+
+#replay-story {
+    margin-top: 35px;
+    padding: 13px 25px;
+    background: transparent;
+    border: 1px solid rgba(201, 168, 117, 0.5);
+    color: var(--champagne);
+    font-size: 9px;
+    letter-spacing: 2px;
+    transition: var(--transition);
+}
+
+#replay-story:hover {
+    background: var(--champagne);
+    color: var(--espresso);
+}
+
+
+/* =========================================
+   17. MUSIC BUTTON
+========================================= */
+
+.music-toggle {
+    position: fixed;
+    z-index: 120;
+    right: 25px;
+    bottom: 25px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 16px;
+
+    background: rgba(33, 23, 16, 0.9);
+    border: 1px solid rgba(201, 168, 117, 0.4);
+    color: var(--champagne);
+
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+}
+
+.music-toggle:hover {
+    background: var(--dark-chocolate);
+}
+
+.music-icon {
+    font-size: 20px;
+}
+
+.music-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   18. PHOTO LIGHTBOX
+========================================= */
+
+.photo-lightbox {
+    position: fixed;
+    z-index: 200;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    background: rgba(12, 8, 5, 0.96);
+    backdrop-filter: blur(15px);
+}
+
+#close-lightbox {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid var(--champagne);
+    background: transparent;
+    color: var(--champagne);
+
+    font-size: 30px;
+}
+
+.lightbox-content {
+    max-width: min(650px, 90vw);
+    width: 100%;
+    text-align: center;
+}
+
+#lightbox-image {
+    width: 100%;
+    max-height: 75vh;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+}
+
+#lightbox-caption {
+    margin-top: 20px;
+    color: var(--champagne);
+    font-family: var(--serif);
+    font-size: 21px;
+    font-style: italic;
+}
+
+
+/* =========================================
+   19. ANIMATIONS
+========================================= */
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes navEnter {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@keyframes photoReveal {
+    from {
+        opacity: 0;
+        transform: scale(1.04);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes grainMove {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(-2%, 2%);
+    }
+
+    50% {
+        transform: translate(2%, -2%);
+    }
+
+    75% {
+        transform: translate(-1%, -1%);
+    }
+
+    100% {
+        transform: translate(1%, 2%);
+    }
+}
+
+
+/* =========================================
+   20. RESPONSIVE — TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .page {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .story-container {
+        max-width: 750px;
+    }
+
+    .photo-gallery {
+        gap: 15px;
+    }
+
+    .chapter-card {
+        padding: 18px;
+    }
+
+}
+
+
+/* =========================================
+   21. RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .page {
+        padding: 75px 20px 45px;
+    }
+
+    .gate-decoration {
+        margin-bottom: 45px;
+    }
+
+    .gate-title {
+        font-size: clamp(58px, 17vw, 85px);
+        letter-spacing: -3px;
+    }
+
+    .gate-description {
+        font-size: 17px;
+    }
+
+    .gate-bottom {
+        margin-top: 55px;
+        font-size: 8px;
+    }
+
+    .year-number {
+        font-size: 75px;
+        letter-spacing: 5px;
+    }
+
+    .opening-title {
+        font-size: 48px;
+    }
+
+    .opening-description {
+        font-size: 17px;
+    }
+
+    .chapter-menu-header {
+        margin-bottom: 35px;
+    }
+
+    .chapter-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .chapter-card {
+        min-height: 95px;
+        padding: 15px 18px;
+        gap: 15px;
+    }
+
+    .chapter-card-number {
+        font-size: 32px;
+    }
+
+    .chapter-card-info h3 {
+        font-size: 10px;
+    }
+
+    .chapter-card-info p {
+        font-size: 14px;
+    }
+
+    .floating-navigation {
+        top: 10px;
+        height: 48px;
+        padding: 0 13px;
+    }
+
+    .nav-line {
+        width: 45px;
+    }
+
+    .story-container,
+    .letter-container,
+    .final-container,
+    .surprise-container {
+        margin-top: 55px;
+    }
+
+    .story-heading {
+        margin-bottom: 40px;
+    }
+
+    .story-heading h2 {
+        font-size: 43px;
+    }
+
+    .story-subtitle {
+        font-size: 17px;
+    }
+
+    .chapter-introduction {
+        margin-bottom: 35px;
+    }
+
+    .large-quote {
+        font-size: 28px;
+    }
+
+    .chapter-introduction > p:last-child {
+        font-size: 12px;
+    }
+
+    .cinematic-slider {
+        width: 100%;
+    }
+
+    .photo-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .photo-card figcaption {
+        font-size: 14px;
+        padding: 10px 3px;
+    }
+
+    .chapter-closing {
+        font-size: 20px;
+        margin: 40px 0;
+    }
+
+    .chapter-navigation-buttons {
+        margin-top: 35px;
+        gap: 8px;
+    }
+
+    .back-to-menu,
+    .next-chapter {
+        padding: 12px 10px;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .letter-opening {
+        font-size: 18px;
+    }
+
+    .letter-envelope {
+        padding: 8px;
+    }
+
+    .letter-paper {
+        padding: 25px 20px;
+    }
+
+    .letter-body {
+        font-size: 17px;
+        line-height: 1.85;
+    }
+
+    .letter-body p {
+        text-align: left;
+    }
+
+    .final-title {
+        font-size: 65px;
+    }
+
+    .final-introduction {
+        font-size: 17px;
+    }
+
+    .final-quote {
+        font-size: 25px;
+    }
+
+    .surprise-heading {
+        font-size: 50px;
+    }
+
+    .daughter-message {
+        margin: 40px auto;
+    }
+
+    .daughter-message p {
+        font-size: 17px;
+    }
+
+    .daughter-message .daughter-final-words {
+        font-size: 22px;
+    }
+
+    .music-toggle {
+        right: 12px;
+        bottom: 12px;
+        padding: 10px 12px;
+    }
+
+    .music-label {
+        font-size: 8px;
+    }
+
+    .photo-lightbox {
+        padding: 15px;
+    }
+
+}
+
+
+/* =========================================
+   22. SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+    .gate-title {
+        font-size: 55px;
+    }
+
+    .opening-title {
+        font-size: 40px;
+    }
+
+    .chapter-card {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .chapter-card-number {
+        font-size: 27px;
+    }
+
+    .chapter-card-info h3 {
+        font-size: 9px;
+    }
+
+    .photo-gallery {
+        gap: 8px;
+    }
+
+    .chapter-navigation-buttons {
+        flex-direction: column;
+    }
+
+    .back-to-menu,
+    .next-chapter {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================
+   END OF STYLE.CSS
+========================================= */
